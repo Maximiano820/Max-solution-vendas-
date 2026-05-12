@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2f44">
+  <title>Max Solution | Agente Autorizado</title>
+  <!-- Font Awesome 6 (ícones) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Poppins / Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f7;
+      font-family: 'Inter', sans-serif;
+      color: #102b3c;
+      padding: 20px 16px 40px;
+    }
+
+    /* container principal estilo "app" */
+    .app-card {
+      max-width: 540px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2.2rem;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s;
+    }
+
+    /* Header com marca e selo autorizado */
+    .hero {
+      background: linear-gradient(145deg, #022b3f 0%, #023047 100%);
+      padding: 30px 24px 28px;
+      text-align: center;
+      color: white;
+      border-bottom: 5px solid #ffb74d;
+    }
+
+    .badge-agente {
+      background: #ffb74d;
+      color: #022b3f;
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 5px 12px;
+      border-radius: 60px;
+      display: inline-block;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      background: rgba(255,255,240,0.12);
+      width: 70px;
+      height: 70px;
+      line-height: 70px;
+      border-radius: 35px;
+      margin: 0 auto 10px;
+    }
+
+    .brand {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .brand span {
+      color: #ffb74d;
+    }
+    .slogan {
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: rgba(0,0,0,0.25);
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      margin-top: 10px;
+    }
+
+    .info-contacts {
+      background: #fef9e8;
+      padding: 14px 16px;
+      border-radius: 28px;
+      margin: 16px 16px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #043b4f;
+      border: 1px solid #ffe0a3;
+    }
+
+    .info-contacts a {
+      background: white;
+      padding: 5px 12px;
+      border-radius: 40px;
+      text-decoration: none;
+      color: #023047;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+    .info-contacts a i {
+      font-size: 0.9rem;
+      color: #25D366;
+    }
+
+    .endereco-email {
+      background: #eef2fa;
+      margin: 12px 16px 0;
+      padding: 10px 12px;
+      border-radius: 24px;
+      font-size: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #1e4a62;
+    }
+
+    /* seções */
+    .section {
+      padding: 24px 16px 8px 16px;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-left: 5px solid #ffb74d;
+      padding-left: 14px;
+    }
+    .section-title i {
+      color: #f39c12;
+      font-size: 1.4rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* cards do produto */
+    .product-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 18px 8px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid #eef2f0;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #ffb74d;
+      background: #fffbf0;
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.12);
+    }
+    .product-icon {
+      font-size: 2.2rem;
+      color: #f39c12;
+      margin-bottom: 10px;
+    }
+    .product-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #022b3f;
+    }
+    .product-tag {
+      font-size: 0.65rem;
+      background: #f0f4f9;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 50px;
+      color: #346c84;
+      font-weight: 500;
+    }
+
+    /* recarga highlight */
+    .recharge-card {
+      background: linear-gradient(135deg, #fffef7, #fff9e8);
+      border-left: 3px solid #f7b32b;
+    }
+
+    .operator-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #ffb74d20;
+      border-radius: 20px;
+      padding: 2px 8px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    footer {
+      background: #031f2c;
+      color: #d1e3ed;
+      text-align: center;
+      padding: 20px 16px 16px;
+      margin-top: 16px;
+      font-size: 0.7rem;
+    }
+    .footer-whats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 15px 0 10px;
+    }
+    .footer-whats a {
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 6px 18px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-whats a:last-child {
+      background: #128C7E;
+    }
+    hr {
+      margin: 10px 0;
+      border-color: #2c5a6e;
+    }
+    .click-info {
+      background: #f9fafb;
+      border-radius: 30px;
+      margin: 0 16px 16px 16px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #5b7f92;
+    }
+  </style>
+</head>
+<body>
+<div class="app-card">
+  <!-- Cabeçalho inspirado nas imagens -->
+  <div class="hero">
+    <div class="badge-agente"><i class="fas fa-shield-alt"></i> AGENTE AUTORIZADO</div>
+    <div class="logo-icon"><i class="fas fa-satellite-dish"></i></div>
+    <div class="brand">MAX <span>SOLUTION</span></div>
+    <div class="slogan"><i class="fas fa-check-circle"></i> A SOLUÇÃO DO SEU PROBLEMA</div>
+  </div>
+
+  <!-- Contactos e endereço (da imagem) -->
+  <div class="info-contacts">
+    <span><i class="fab fa-whatsapp"></i> +244 958 998 676</span>
+    <span><i class="fab fa-whatsapp"></i> +244 928 998 895</span>
+    <a href="mailto:maximianop99@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+  </div>
+  <div class="endereco-email">
+    <span><i class="fas fa-map-marker-alt"></i> BAÍA-FARTA - RUA SENHOR MANUEL (CHÓ CHÓ)</span>
+    <span><i class="fas fa-store"></i> INF: 928-998-895 / 958-998-676</span>
+  </div>
+
+  <!-- ÁREA DINÂMICA (OS PRODUTOS SERÃO RENDERIZADOS AQUI) -->
+  <div id="produtos-container"></div>
+
+  <div class="click-info">
+    <i class="fab fa-whatsapp"></i> Clique em qualquer produto → Será encaminhado ao WhatsApp para mais informações, preços e disponibilidade.
+  </div>
+
+  <footer>
+    <div class="footer-whats">
+      <a href="https://wa.me/244958998676?text=Olá%20Max%20Solution!%20Gostaria%20de%20informações%20dos%20produtos." target="_blank"><i class="fab fa-whatsapp"></i> +244 958 998 676</a>
+      <a href="https://wa.me/244928998895?text=Olá%20Max%20Solution!%20Preciso%20de%20ajuda." target="_blank"><i class="fab fa-whatsapp"></i> +244 928 998 895</a>
+    </div>
+    <i class="fas fa-tower-broadcast"></i> Venda de recargas Unitel, Africell, ZAP, DStv • Acessórios originais
+    <hr>
+    <span>© 2025 Max Solution — Agente Oficial</span><br>
+    <span style="font-size:0.65rem;">Gmail: maximianop99@gmail.com | Montagem e venda de antenas</span>
+  </footer>
+</div>
+
+<script>
+  // NÚMERO PRINCIPAL WHATSAPP (cliente nos produtos)
+  const WHATSAPP_MAIN = "244958998676";  // +244 958 998 676
+
+  // Função que redireciona com mensagem personalizada baseada no produto e se é recarga
+  function redirectToWhatsApp(produtoNome, isRecharge = false) {
+    let mensagem = "";
+    if (isRecharge) {
+      mensagem = `Olá, Max Solution! 👋\nEstou interessado(a) na *RECARGA ELECTRÓNICA*: ${produtoNome}.\nPodem informar os valores e como fazer? Obrigado!`;
+    } else {
+      mensagem = `Olá, Max Solution! 📱\nVi o produto *${produtoNome}* no vosso catálogo e gostaria de saber mais detalhes: preço, disponibilidade e formas de pagamento. Aguardo retorno.`;
+    }
+    const encodedMsg = encodeURIComponent(mensagem);
+    const waLink = `https://wa.me/${WHATSAPP_MAIN}?text=${encodedMsg}`;
+    window.open(waLink, '_blank');
+  }
+
+  // BASE DE DADOS COMPLETA DE PRODUTOS (seguindo as especificações)
+  const produtosList = [
+    // ========== ANTENAS & ACESSÓRIOS ==========
+    { id: 1, nome: "Antena Parabólica ZAP", icone: "fas fa-satellite-dish", tipo: "equipamento", categoria: "antenas", desc: "Alta performance para ZAP" },
+    { id: 2, nome: "Antena Parabólica DStv", icone: "fas fa-satellite-dish", tipo: "equipamento", categoria: "antenas", desc: "Ideal para DStv" },
+    { id: 3, nome: "Acessórios Antena (LNB, Cabo, Suporte)", icone: "fas fa-tools", tipo: "equipamento", categoria: "acessorios_antena", desc: "LNB, cabos e suportes profissionais" },
+    
+    // ========== TELEMÓVEL & ACESSÓRIOS ==========
+    { id: 4, nome: "Telemóvel (Smartphones)", icone: "fas fa-mobile-alt", tipo: "equipamento", categoria: "telemoveis", desc: "Várias marcas" },
+    { id: 5, nome: "Película Protetora", icone: "fas fa-film", tipo: "equipamento", categoria: "acessorios", desc: "Vidro temperado / película hidrogel" },
+    { id: 6, nome: "Auriculares Sem Fio", icone: "fas fa-headphones", tipo: "equipamento", categoria: "audio", desc: "Bluetooth 5.3, som premium" },
+    { id: 7, nome: "Auriculares Com Fio", icone: "fas fa-headset", tipo: "equipamento", categoria: "audio", desc: "Plug 3.5mm, microfone inline" },
+    { id: 8, nome: "Carregador de Telemóvel", icone: "fas fa-bolt", tipo: "equipamento", categoria: "acessorios", desc: "Carregador rápido USB-C / Micro" },
+    { id: 9, nome: "Bateria de Telemóvel (Power Bank)", icone: "fas fa-battery-full", tipo: "equipamento", categoria: "acessorios", desc: "10000mAh / 20000mAh" },
+    { id: 10, nome: "Capas de Telemóvel", icone: "fas fa-phone-alt", tipo: "equipamento", categoria: "acessorios", desc: "Silicone, capa dura, personalizadas" },
+    
+    // ========== RECARGAS ELECTRÓNICAS ==========
+    { id: 11, nome: "Recarga Unitel", icone: "fas fa-sim-card", tipo: "recarga", categoria: "recargas", operadora: "Unitel" },
+    { id: 12, nome: "Recarga Africell", icone: "fas fa-globe", tipo: "recarga", categoria: "recargas", operadora: "Africell" },
+    { id: 13, nome: "Recarga ZAP (Internet/TV)", icone: "fas fa-wifi", tipo: "recarga", categoria: "recargas", operadora: "ZAP" },
+    { id: 14, nome: "Recarga DStv", icone: "fas fa-tv", tipo: "recarga", categoria: "recargas", operadora: "DStv" }
+  ];
+
+  // Separar em duas categorias principais para ordenar visualmente
+  const equipamentos = produtosList.filter(p => p.tipo === "equipamento");
+  const recargas = produtosList.filter(p => p.tipo === "recarga");
+
+  // Função para renderizar os grids com estilo identificado
+  function renderApp() {
+    const container = document.getElementById("produtos-container");
+    if (!container) return;
+    let html = "";
+
+    // SEÇÃO 1: Antenas e acessórios tecnológicos
+    html += `
+      <div class="section">
+        <div class="section-title">
+          <i class="fas fa-tower-broadcast"></i>
+          <span>Antenas & Acessórios</span>
+        </div>
+        <div class="products-grid" id="grid-equipamentos">
+    `;
+    // Filtra apenas equipamentos que são antenas ou acessórios de antena (ids 1,2,3)
+    const antenasGroup = equipamentos.filter(prod => prod.id === 1 || prod.id === 2 || prod.id === 3);
+    antenasGroup.forEach(prod => {
+      let badgeExtra = "";
+      if (prod.nome.includes("ZAP")) badgeExtra = "📡 ZAP";
+      else if (prod.nome.includes("DStv")) badgeExtra = "⭐ DStv";
+      else if (prod.nome.includes("Acessórios")) badgeExtra = "🔧 Original";
+      html += `
+        <div class="product-card" data-nome="${prod.nome}" data-tipo="${prod.tipo}">
+          <div class="product-icon"><i class="${prod.icone}"></i></div>
+          <div class="product-name">${prod.nome}</div>
+          <div class="product-tag">${badgeExtra || "Info +"}</div>
+        </div>
+      `;
+    });
+    html += `</div></div>`;
+
+    // SEÇÃO 2: Telemóveis e acessórios (restantes equipamentos: ids 4 a 10)
+    html += `
+      <div class="section">
+        <div class="section-title">
+          <i class="fas fa-mobile-alt"></i>
+          <span>Telemóveis & Acessórios</span>
+        </div>
+        <div class="products-grid" id="grid-mobile">
+    `;
+    const mobileGroup = equipamentos.filter(prod => prod.id >= 4 && prod.id <= 10);
+    mobileGroup.forEach(prod => {
+      let badgeMobile = "";
+      if (prod.nome.includes("Telemóvel")) badgeMobile = "📱 Vários modelos";
+      else if (prod.nome.includes("Película")) badgeMobile = "Proteção HD";
+      else if (prod.nome.includes("Auriculares Sem Fio")) badgeMobile = "🎧 Bluetooth";
+      else if (prod.nome.includes("Carregador")) badgeMobile = "⚡ Rápido";
+      else if (prod.nome.includes("Bateria")) badgeMobile = "🔋 Portátil";
+      else if (prod.nome.includes("Capas")) badgeMobile = "Designs";
+      else badgeMobile = "⭐ Novo";
+      html += `
+        <div class="product-card" data-nome="${prod.nome}" data-tipo="${prod.tipo}">
+          <div class="product-icon"><i class="${prod.icone}"></i></div>
+          <div class="product-name">${prod.nome}</div>
+          <div class="product-tag">${badgeMobile}</div>
+        </div>
+      `;
+    });
+    html += `</div></div>`;
+
+    // SEÇÃO 3: RECARGAS ELECTRÓNICAS (Unitel, Africell, ZAP, DStv)
+    html += `
+      <div class="section">
+        <div class="section-title">
+          <i class="fas fa-credit-card"></i>
+          <span>Recargas Electrónicas</span>
+        </div>
+        <div class="products-grid" id="grid-recargas">
+    `;
+    recargas.forEach(rec => {
+      let operadorTag = rec.operadora || "";
+      html += `
+        <div class="product-card recharge-card" data-nome="${rec.nome}" data-tipo="${rec.tipo}">
+          <div class="product-icon"><i class="${rec.icone}"></i></div>
+          <div class="product-name">${rec.nome}</div>
+          <div class="operator-badge"><i class="fab fa-whatsapp"></i> ${operadorTag}</div>
+        </div>
+      `;
+    });
+    html += `</div></div>`;
+
+    container.innerHTML = html;
+
+    // Após inserir os cards, adicionar os eventos de clique
+    attachCardEvents();
+  }
+
+  // Função para adicionar eventos de clique em todos os cards (dinâmico)
+  function attachCardEvents() {
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nomeProduto = card.getAttribute('data-nome');
+        const tipoProduto = card.getAttribute('data-tipo');
+        if (nomeProduto) {
+          // verifica se é recarga (tipo === 'recarga')
+          const isRecharge = (tipoProduto === 'recarga');
+          redirectToWhatsApp(nomeProduto, isRecharge);
+        }
+      });
+    });
+  }
+
+  // INICIALIZAÇÃO DO APP
+  document.addEventListener('DOMContentLoaded', () => {
+    renderApp();
+    // Adicionar pequeno estilo extra para botões de contato do header e footer já existem
+    console.log("Max Solution App carregado - Clique nos produtos para comprar via WhatsApp");
+  });
+</script>
+</body>
+</html>
